@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fed-mscr"
+version = "1.0.0"
+description = "Modality-Aware Federated Adaptation of a Pretrained 2D Backbone for Brain Tumor Segmentation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

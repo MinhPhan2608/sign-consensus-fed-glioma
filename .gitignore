@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Large datasets & binary weights (acquired via scripts/01_prepare_and_audit_data.py)
+data/raw/
+data/processed/
+data/fingerprint_banks/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.nii
+*.nii.gz
+*.slz4
+*.tar
+*.tar.gz
+*.zip
+
+# Jupyter & caches
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# LaTeX build artifacts (keep compiled main.pdf & supplementary.pdf)
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+
+# OS files
+.DS_Store
+Thumbs.db
