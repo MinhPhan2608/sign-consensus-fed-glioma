@@ -1,0 +1,7 @@
+Setting,Pooled_Dice,Pooled_HD95,Pooled_ASSD,ucsf_pdgm_Dice,mu_glioma_post_Dice,rhuh_gbm_Dice
+Oracle Centralized (Full 4-Mod -> Full 4-Mod),0.8132,5.06,1.61,0.8462,0.8158,0.685
+Oracle Centralized (Full 4-Mod -> S1 Mask),0.7369,8.29,2.94,0.8462,0.5697,0.6409
+Oracle Centralized (S1 Mask -> S1 Mask),0.8239,5.63,1.85,0.8905,0.7436,0.7246
+Federated Fed_MSCR (S1 Staggered),0.7897,6.99,2.31,0.8716,0.7095,0.633
+Federated Fed_TIES (S1 Staggered),0.781,6.33,2.21,0.8658,0.7025,0.6104
+Federated FedWeightedAvg (S1 Staggered),0.769,6.61,2.19,0.8462,0.7087,0.5929

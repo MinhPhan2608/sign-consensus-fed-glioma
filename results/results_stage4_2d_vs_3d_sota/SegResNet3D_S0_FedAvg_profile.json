@@ -1,0 +1,12 @@
+{
+  "Model": "SegResNet3D_S0_FedAvg",
+  "Arch": "SegResNet3D",
+  "Mode": "S0_FedAvg",
+  "Params_M": 4.7,
+  "FP32_MB": 17.9,
+  "Micro_BS": 2,
+  "Grad_Accum": 1,
+  "Peak_Train_VRAM_GB": 1.06,
+  "Mean_Round_Sec": 476.2,
+  "Best_Val_Dice": 0.4549
+}

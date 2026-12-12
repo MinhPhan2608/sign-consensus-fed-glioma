@@ -1,0 +1,12 @@
+{
+  "Model": "SwinUNETR3D_S0_FedAvg",
+  "Arch": "SwinUNETR3D",
+  "Mode": "S0_FedAvg",
+  "Params_M": 15.71,
+  "FP32_MB": 59.9,
+  "Micro_BS": 1,
+  "Grad_Accum": 2,
+  "Peak_Train_VRAM_GB": 3.05,
+  "Mean_Round_Sec": 779.3,
+  "Best_Val_Dice": 0.4461
+}

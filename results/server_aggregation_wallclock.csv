@@ -1,0 +1,6 @@
+Method,Device,Params_M,N_Clients,N_Rounds,Mean_Sec_Per_Round,SD_Sec,Median_Sec,Ratio_vs_FedMSCR
+FedWeightedAvg,CPU-Only,44.15,3,10,0.2478,0.0079,0.2462,0.05
+Fed_TIES,CPU-Only,44.15,3,10,4.4346,0.1705,4.4026,0.95
+Fed_MSCR,CPU-Only,44.15,3,10,4.6527,0.1559,4.7121,1.0
+Fed_OPCM (SVD on GPU),GPU-SVD,44.15,3,10,6.778,0.2217,6.7581,1.46
+Fed_OPCM (SVD on CPU),CPU-Only,44.15,3,10,27.0659,0.4962,26.9164,5.82

@@ -1,0 +1,22 @@
+{
+  "Method": "Fed_DARE",
+  "Best_Val_Round": 8,
+  "Best_Val_Dice": 0.813331714674735,
+  "Pooled_Pt_Mean_Dice": 0.7579558581188016,
+  "Pooled_Pt_WT_Dice": 0.822676816671546,
+  "Pooled_Pt_TC_Dice": 0.7226360213740661,
+  "Pooled_Pt_ET_Dice": 0.7285547363107923,
+  "Pooled_Pt_Present_TC_Dice": 0.7934180963009712,
+  "Pooled_Pt_Present_ET_Dice": 0.8047619208867667,
+  "Pooled_Pt_Mean_HD95": 6.857586546753906,
+  "Pooled_Pt_Mean_ASSD": 2.298863995980431,
+  "ucsf_pdgm_Dice": 0.8208181993066029,
+  "ucsf_pdgm_HD95": 4.383428084175988,
+  "ucsf_pdgm_ASSD": 1.3026515340963611,
+  "mu_glioma_post_Dice": 0.727555057018899,
+  "mu_glioma_post_HD95": 7.378597816378781,
+  "mu_glioma_post_ASSD": 2.818035936923967,
+  "rhuh_gbm_Dice": 0.5792235807268631,
+  "rhuh_gbm_HD95": 15.158784650874448,
+  "rhuh_gbm_ASSD": 5.061213338776564
+}

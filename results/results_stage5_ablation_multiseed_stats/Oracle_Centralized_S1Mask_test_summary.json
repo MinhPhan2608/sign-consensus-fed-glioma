@@ -1,0 +1,23 @@
+{
+  "ExpTag": "Oracle_Centralized_S1Mask",
+  "Method": "Oracle_Centralized_S1Mask",
+  "Seed": 42,
+  "Best_Val_Round": 8,
+  "Pooled_Pt_Mean_Dice": 0.8239236898517918,
+  "Pooled_Pt_WT_Dice": 0.8543611777438896,
+  "Pooled_Pt_TC_Dice": 0.8074716113174478,
+  "Pooled_Pt_ET_Dice": 0.809938280494038,
+  "Pooled_Pt_Present_TC_Dice": 0.8191534374473639,
+  "Pooled_Pt_Present_ET_Dice": 0.813708280425473,
+  "Pooled_Pt_Mean_HD95": 5.626129111357928,
+  "Pooled_Pt_Mean_ASSD": 1.8538962800839929,
+  "ucsf_pdgm_Dice": 0.8905496448418877,
+  "ucsf_pdgm_HD95": 3.9244838314987285,
+  "ucsf_pdgm_ASSD": 1.0873187273761498,
+  "mu_glioma_post_Dice": 0.7436454193483074,
+  "mu_glioma_post_HD95": 8.3954558017174,
+  "mu_glioma_post_ASSD": 3.1298220496799716,
+  "rhuh_gbm_Dice": 0.7245981158329654,
+  "rhuh_gbm_HD95": 6.814811366405908,
+  "rhuh_gbm_ASSD": 2.3362012847459437
+}

@@ -1,0 +1,23 @@
+{
+  "Scenario": "S3_Severe_SingleModality",
+  "Method": "FedWeightedAvg",
+  "Best_Val_Round": 9,
+  "Best_Val_Dice": 0.7503606946648694,
+  "Pooled_Pt_Mean_Dice": 0.6931163647431523,
+  "Pooled_Pt_WT_Dice": 0.7837955830581143,
+  "Pooled_Pt_TC_Dice": 0.653992556750672,
+  "Pooled_Pt_ET_Dice": 0.6415609544206712,
+  "Pooled_Pt_Present_TC_Dice": 0.6769292607919257,
+  "Pooled_Pt_Present_ET_Dice": 0.648792500349928,
+  "Pooled_Pt_Mean_HD95": 8.11839621241496,
+  "Pooled_Pt_Mean_ASSD": 3.1777192121048707,
+  "ucsf_pdgm_Dice": 0.823399118198788,
+  "ucsf_pdgm_HD95": 4.537314575971476,
+  "ucsf_pdgm_ASSD": 1.340266837609516,
+  "mu_glioma_post_Dice": 0.6383394947223403,
+  "mu_glioma_post_HD95": 12.123771340472747,
+  "mu_glioma_post_ASSD": 5.510431858797598,
+  "rhuh_gbm_Dice": 0.30726267057354206,
+  "rhuh_gbm_HD95": 14.037373983969673,
+  "rhuh_gbm_ASSD": 5.694329403913588
+}

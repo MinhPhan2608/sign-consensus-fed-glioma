@@ -1,0 +1,5 @@
+Model,Arch,Mode,Params_M,FP32_MB,Micro_BS,Grad_Accum,Peak_Train_VRAM_GB,Mean_Round_Sec,Best_Val_Dice
+SegResNet3D_S0_FedAvg,SegResNet3D,S0_FedAvg,4.7,17.9,2,1,1.06,476.2,0.4549
+SegResNet3D_Local_RHUH,SegResNet3D,Local_RHUH,4.7,17.9,2,1,1.06,83.7,0.4642
+SwinUNETR3D_S0_FedAvg,SwinUNETR3D,S0_FedAvg,15.71,59.9,1,2,3.05,779.3,0.4461
+SwinUNETR3D_Local_RHUH,SwinUNETR3D,Local_RHUH,15.71,59.9,1,2,3.05,132.6,0.3838

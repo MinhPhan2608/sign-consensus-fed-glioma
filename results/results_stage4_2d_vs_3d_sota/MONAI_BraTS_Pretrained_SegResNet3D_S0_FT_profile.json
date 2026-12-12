@@ -1,0 +1,7 @@
+{
+  "Model": "3D_MONAI_BraTS_Pretrained_S0_FT",
+  "Params_M": 4.7,
+  "Peak_Train_VRAM_GB": 2.7,
+  "Mean_Round_Sec": 145.5,
+  "Best_Val_Dice": 0.6023
+}

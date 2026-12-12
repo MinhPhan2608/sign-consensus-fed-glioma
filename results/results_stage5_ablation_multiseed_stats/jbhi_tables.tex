@@ -1,0 +1,136 @@
+% === TABLE 1: S1 Held-Out Test Results with 95% Bootstrap CI ===
+\begin{tabular}{lrrlrlrlrrr}
+\toprule
+Method & N\_Patients & Dice\_Mean & Dice\_95CI & HD95\_Mean & HD95\_95CI & ASSD\_Mean & ASSD\_95CI & ucsf\_pdgm\_Dice & mu\_glioma\_post\_Dice & rhuh\_gbm\_Dice \\
+\midrule
+Oracle\_Centralized\_S1Mask & 53 & 0.823900 & [0.7727, 0.8691] & 5.630000 & [3.94, 7.84] & 1.850000 & [1.17, 2.93] & 0.890500 & 0.743600 & 0.724600 \\
+Fed\_MSCR & 53 & 0.789700 & [0.7344, 0.8445] & 6.990000 & [5.04, 9.19] & 2.310000 & [1.58, 3.19] & 0.871600 & 0.709500 & 0.633000 \\
+Fed\_ModConsist & 53 & 0.781100 & [0.7273, 0.8345] & 6.780000 & [4.83, 8.93] & 2.130000 & [1.44, 3.03] & 0.868800 & 0.706000 & 0.592800 \\
+Fed\_TIES & 53 & 0.781000 & [0.7258, 0.8352] & 6.330000 & [4.57, 8.24] & 2.210000 & [1.50, 3.07] & 0.865800 & 0.702500 & 0.610400 \\
+FedWeightedAvg & 53 & 0.769000 & [0.7068, 0.8242] & 6.610000 & [4.80, 8.63] & 2.190000 & [1.53, 2.98] & 0.846200 & 0.708700 & 0.592900 \\
+Fed\_TaskArithmetic & 53 & 0.766000 & [0.7092, 0.8225] & 6.470000 & [4.67, 8.47] & 2.180000 & [1.50, 2.99] & 0.835700 & 0.720600 & 0.589900 \\
+Fed\_OPCM\_Tuned & 53 & 0.764600 & [0.7066, 0.8211] & 6.410000 & [4.65, 8.44] & 2.200000 & [1.51, 3.04] & 0.835300 & 0.719200 & 0.584700 \\
+Fed\_MHCM\_Proposed & 53 & 0.762000 & [0.7021, 0.8178] & 6.890000 & [4.92, 9.14] & 2.220000 & [1.53, 3.13] & 0.822500 & 0.730300 & 0.594800 \\
+Local\_foundation\_rhuh\_gbm & 53 & 0.759200 & [0.6955, 0.8156] & 8.260000 & [5.93, 10.89] & 3.070000 & [1.87, 4.67] & 0.844900 & 0.609200 & 0.719400 \\
+Fed\_DARE & 53 & 0.758000 & [0.6964, 0.8183] & 6.860000 & [4.97, 8.91] & 2.300000 & [1.59, 3.15] & 0.820800 & 0.727600 & 0.579200 \\
+FedProx & 53 & 0.757500 & [0.6975, 0.8146] & 6.600000 & [4.72, 8.78] & 2.230000 & [1.49, 3.18] & 0.814800 & 0.733300 & 0.587600 \\
+Local\_foundation\_ucsf\_pdgm & 53 & 0.749600 & [0.6875, 0.8092] & 7.200000 & [5.15, 9.34] & 2.420000 & [1.67, 3.29] & 0.834500 & 0.662500 & 0.594900 \\
+Oracle\_Centralized\_Full4Mod\_on\_S1 & 53 & 0.736900 & [0.6640, 0.8036] & 8.290000 & [5.68, 11.16] & 2.940000 & [1.82, 4.27] & 0.846200 & 0.569700 & 0.640900 \\
+Foundation\_ZeroShot\_S1 & 53 & 0.722300 & [0.6609, 0.7798] & 7.010000 & [5.20, 9.15] & 2.370000 & [1.62, 3.33] & 0.766900 & 0.710400 & 0.577200 \\
+Local\_foundation\_mu\_glioma\_post & 53 & 0.720700 & [0.6587, 0.7778] & 7.880000 & [5.92, 10.16] & 2.650000 & [1.81, 3.79] & 0.750300 & 0.751100 & 0.553000 \\
+Scratch\_8ch\_FedBN\_FedWeightedAvg & 53 & 0.494700 & [0.4188, 0.5697] & 23.640000 & [18.05, 29.60] & 9.240000 & [6.39, 12.52] & 0.643900 & 0.254100 & 0.386300 \\
+Scratch\_8ch\_FreezeBN\_FedWeightedAvg & 53 & 0.419800 & [0.3423, 0.4985] & 35.960000 & [29.70, 42.69] & 15.340000 & [11.60, 19.30] & 0.580500 & 0.246000 & 0.143100 \\
+Scratch\_4ch\_UnfreezeBN\_FedWeightedAvg & 53 & 0.354700 & [0.2642, 0.4498] & 44.140000 & [36.39, 52.50] & 21.910000 & [15.79, 29.02] & 0.606100 & 0.005900 & 0.066200 \\
+Scratch\_4ch\_FreezeBN\_FedWeightedAvg & 53 & 0.287400 & [0.2096, 0.3635] & 51.670000 & [42.63, 60.75] & 19.520000 & [14.31, 25.42] & 0.497000 & 0.000000 & 0.040200 \\
+\bottomrule
+\end{tabular}
+
+
+% === TABLE 2: Multi-Seed Stability (3 Seeds: 42, 123, 2026) ===
+\begin{tabular}{lrllllll}
+\toprule
+Method & Num\_Seeds & Pooled\_Dice & Pooled\_HD95 & Pooled\_ASSD & ucsf\_pdgm\_Dice & mu\_glioma\_post\_Dice & rhuh\_gbm\_Dice \\
+\midrule
+Fed\_MSCR & 3 & 0.7712 ± 0.0213 & 6.66 ± 0.29 & 2.22 ± 0.10 & 0.8479 ± 0.0357 & 0.7030 ± 0.0095 & 0.6114 ± 0.0188 \\
+Fed\_TIES & 3 & 0.7679 ± 0.0170 & 6.44 ± 0.12 & 2.17 ± 0.03 & 0.8410 ± 0.0309 & 0.7055 ± 0.0037 & 0.6107 ± 0.0057 \\
+Fed\_ModConsist & 3 & 0.7673 ± 0.0179 & 6.53 ± 0.22 & 2.15 ± 0.01 & 0.8488 ± 0.0371 & 0.7005 ± 0.0184 & 0.5870 ± 0.0053 \\
+FedWeightedAvg & 3 & 0.7551 ± 0.0121 & 6.49 ± 0.14 & 2.15 ± 0.10 & 0.8222 ± 0.0208 & 0.7094 ± 0.0023 & 0.5890 ± 0.0082 \\
+Fed\_OPCM\_Tuned & 3 & 0.7505 ± 0.0156 & 6.62 ± 0.52 & 2.22 ± 0.16 & 0.8295 ± 0.0419 & 0.6749 ± 0.0650 & 0.5962 ± 0.0122 \\
+\bottomrule
+\end{tabular}
+
+
+% === TABLE 3: Component Ablation & top_k Sensitivity (S1, Seed 42) ===
+\begin{tabular}{lrrrrrr}
+\toprule
+Variant & Pooled\_Dice & Pooled\_HD95 & Pooled\_ASSD & ucsf\_pdgm\_Dice & mu\_glioma\_post\_Dice & rhuh\_gbm\_Dice \\
+\midrule
+FedWeightedAvg (Baseline) & 0.769000 & 6.610000 & 2.190000 & 0.846200 & 0.708700 & 0.592900 \\
+MSCR w/o SignConsensus (Stem only) & 0.754200 & 6.290000 & 2.130000 & 0.815100 & 0.720500 & 0.589100 \\
+MSCR w/o StemGating (Sign k=0.30) & 0.765500 & 6.490000 & 2.180000 & 0.832400 & 0.715600 & 0.608500 \\
+Fed\_MSCR Full (Stem + Sign k=0.30) & 0.789700 & 6.990000 & 2.310000 & 0.871600 & 0.709500 & 0.633000 \\
+Fed\_MSCR Sensitivity (k=0.15) & 0.757100 & 6.630000 & 2.280000 & 0.815600 & 0.717200 & 0.612500 \\
+Fed\_TIES (No Stem, Sign k=0.25) & 0.781000 & 6.330000 & 2.210000 & 0.865800 & 0.702500 & 0.610400 \\
+Fed\_MSCR Sensitivity (k=0.50) & 0.764700 & 6.840000 & 2.240000 & 0.844700 & 0.691600 & 0.601500 \\
+Fed\_MHCM (+Prox +ModGamma +HierK) & 0.762000 & 6.890000 & 2.220000 & 0.822500 & 0.730300 & 0.594800 \\
+\bottomrule
+\end{tabular}
+
+
+% === TABLE 4: Federated Learning vs Centralized Oracle Upper Bound ===
+\begin{tabular}{lrrrrrr}
+\toprule
+Setting & Pooled\_Dice & Pooled\_HD95 & Pooled\_ASSD & ucsf\_pdgm\_Dice & mu\_glioma\_post\_Dice & rhuh\_gbm\_Dice \\
+\midrule
+Oracle Centralized (Full 4-Mod -> Full 4-Mod) & 0.813200 & 5.060000 & 1.610000 & 0.846200 & 0.815800 & 0.685000 \\
+Oracle Centralized (Full 4-Mod -> S1 Mask) & 0.736900 & 8.290000 & 2.940000 & 0.846200 & 0.569700 & 0.640900 \\
+Oracle Centralized (S1 Mask -> S1 Mask) & 0.823900 & 5.630000 & 1.850000 & 0.890500 & 0.743600 & 0.724600 \\
+Federated Fed\_MSCR (S1 Staggered) & 0.789700 & 6.990000 & 2.310000 & 0.871600 & 0.709500 & 0.633000 \\
+Federated Fed\_TIES (S1 Staggered) & 0.781000 & 6.330000 & 2.210000 & 0.865800 & 0.702500 & 0.610400 \\
+Federated FedWeightedAvg (S1 Staggered) & 0.769000 & 6.610000 & 2.190000 & 0.846200 & 0.708700 & 0.592900 \\
+\bottomrule
+\end{tabular}
+
+
+% === TABLE 5: Fair Pretrained 2D vs Pretrained 3D MONAI (1/3/5mm) ===
+\begin{tabular}{llrrrr}
+\toprule
+Regime & Model & Slice\_Thickness\_mm & Pooled\_Pt\_Mean\_Dice & Pooled\_Pt\_Mean\_HD95 & Pooled\_Pt\_Mean\_ASSD \\
+\midrule
+Full\_4Mod & 2D\_Foundation\_ZeroShot & 1 & 0.750063 & 5.980899 & 2.025500 \\
+Full\_4Mod & 2D\_DenseUNet\_S0\_Fed\_MSCR & 1 & 0.787312 & 6.180351 & 1.899456 \\
+Full\_4Mod & 2D\_DenseUNet\_S0\_Fed\_TIES & 1 & 0.806878 & 5.381918 & 1.802501 \\
+Full\_4Mod & 3D\_MONAI\_BraTS\_SegResNet\_ZeroShot & 1 & 0.692973 & 7.360459 & 2.535818 \\
+Full\_4Mod & 3D\_MONAI\_BraTS\_SegResNet\_S0\_FT & 1 & 0.708562 & 11.393408 & 3.620678 \\
+Full\_4Mod & 2D\_Foundation\_ZeroShot & 3 & 0.724224 & 6.169811 & 2.267293 \\
+Full\_4Mod & 2D\_DenseUNet\_S0\_Fed\_MSCR & 3 & 0.717951 & 7.391348 & 2.177127 \\
+Full\_4Mod & 2D\_DenseUNet\_S0\_Fed\_TIES & 3 & 0.761920 & 5.451004 & 1.723742 \\
+Full\_4Mod & 3D\_MONAI\_BraTS\_SegResNet\_ZeroShot & 3 & 0.642864 & 9.544688 & 3.271062 \\
+Full\_4Mod & 3D\_MONAI\_BraTS\_SegResNet\_S0\_FT & 3 & 0.583823 & 24.007951 & 7.344259 \\
+Full\_4Mod & 2D\_Foundation\_ZeroShot & 5 & 0.686005 & 6.446668 & 2.291063 \\
+Full\_4Mod & 2D\_DenseUNet\_S0\_Fed\_MSCR & 5 & 0.691982 & 6.719607 & 2.382955 \\
+Full\_4Mod & 2D\_DenseUNet\_S0\_Fed\_TIES & 5 & 0.701734 & 5.973493 & 2.077053 \\
+Full\_4Mod & 3D\_MONAI\_BraTS\_SegResNet\_ZeroShot & 5 & 0.587845 & 11.414738 & 4.105951 \\
+Full\_4Mod & 3D\_MONAI\_BraTS\_SegResNet\_S0\_FT & 5 & 0.486576 & 38.594667 & 12.537531 \\
+S0\_MissingMod & 2D\_Foundation\_ZeroShot & 1 & 0.722288 & 7.011546 & 2.365703 \\
+S0\_MissingMod & 2D\_DenseUNet\_S0\_Fed\_MSCR & 1 & 0.763132 & 7.144400 & 2.165174 \\
+S0\_MissingMod & 2D\_DenseUNet\_S0\_Fed\_TIES & 1 & 0.778730 & 6.300958 & 2.091735 \\
+S0\_MissingMod & 3D\_MONAI\_BraTS\_SegResNet\_ZeroShot & 1 & 0.480578 & 18.667743 & 10.420472 \\
+S0\_MissingMod & 3D\_MONAI\_BraTS\_SegResNet\_S0\_FT & 1 & 0.623708 & 18.719872 & 7.972157 \\
+S0\_MissingMod & 2D\_Foundation\_ZeroShot & 3 & 0.700696 & 7.455321 & 2.991130 \\
+S0\_MissingMod & 2D\_DenseUNet\_S0\_Fed\_MSCR & 3 & 0.697234 & 8.166881 & 2.459032 \\
+S0\_MissingMod & 2D\_DenseUNet\_S0\_Fed\_TIES & 3 & 0.736068 & 7.343399 & 2.501367 \\
+S0\_MissingMod & 3D\_MONAI\_BraTS\_SegResNet\_ZeroShot & 3 & 0.458102 & 17.226007 & 8.262793 \\
+S0\_MissingMod & 3D\_MONAI\_BraTS\_SegResNet\_S0\_FT & 3 & 0.532188 & 27.576696 & 10.984723 \\
+S0\_MissingMod & 2D\_Foundation\_ZeroShot & 5 & 0.666016 & 8.011557 & 3.061465 \\
+S0\_MissingMod & 2D\_DenseUNet\_S0\_Fed\_MSCR & 5 & 0.672184 & 7.907640 & 2.773928 \\
+S0\_MissingMod & 2D\_DenseUNet\_S0\_Fed\_TIES & 5 & 0.681750 & 7.482432 & 2.716183 \\
+S0\_MissingMod & 3D\_MONAI\_BraTS\_SegResNet\_ZeroShot & 5 & 0.423103 & 19.482139 & 9.399573 \\
+S0\_MissingMod & 3D\_MONAI\_BraTS\_SegResNet\_S0\_FT & 5 & 0.435341 & 40.485004 & 15.041018 \\
+\bottomrule
+\end{tabular}
+
+
+% === TABLE 6: Pure-GPU Hardware Footprint (VRAM & Latency) ===
+\begin{tabular}{lllrrlrr}
+\toprule
+Phase & Model & Dim & Params\_M & Batch\_Or\_SW & Slice\_Thickness\_mm & Peak\_VRAM\_GB & Mean\_Sec\_Per\_Pt \\
+\midrule
+Inference\_PureGPU & 2D\_DenseUNet\_bs1 & 2D & 44.150000 & 1 & 1 & 0.650000 & 3.037000 \\
+Inference\_PureGPU & 2D\_DenseUNet\_bs1 & 2D & 44.150000 & 1 & 3 & 0.650000 & 0.995000 \\
+Inference\_PureGPU & 2D\_DenseUNet\_bs1 & 2D & 44.150000 & 1 & 5 & 0.650000 & 0.592000 \\
+Inference\_PureGPU & 2D\_DenseUNet\_bs8 & 2D & 44.150000 & 8 & 1 & 1.530000 & 2.633000 \\
+Inference\_PureGPU & 2D\_DenseUNet\_bs8 & 2D & 44.150000 & 8 & 3 & 1.530000 & 0.900000 \\
+Inference\_PureGPU & 2D\_DenseUNet\_bs8 & 2D & 44.150000 & 8 & 5 & 1.530000 & 0.531000 \\
+Inference\_PureGPU & 2D\_DenseUNet\_bs32 & 2D & 44.150000 & 32 & 1 & 4.540000 & 2.680000 \\
+Inference\_PureGPU & 2D\_DenseUNet\_bs32 & 2D & 44.150000 & 32 & 3 & 4.540000 & 0.902000 \\
+Inference\_PureGPU & 2D\_DenseUNet\_bs32 & 2D & 44.150000 & 32 & 5 & 4.420000 & 0.540000 \\
+Inference\_PureGPU & 3D\_SegResNet\_8ch & 3D & 4.700000 & 1 & 1/3/5 (constant) & 1.340000 & 1.276000 \\
+Inference\_PureGPU & 3D\_SegResNet\_MONAI\_4ch & 3D & 4.700000 & 1 & 1/3/5 (constant) & 2.800000 & 2.534000 \\
+Inference\_PureGPU & 3D\_SwinUNETR\_8ch & 3D & 15.710000 & 1 & 1/3/5 (constant) & 3.240000 & 4.413000 \\
+Train\_PeakVRAM & 2D\_DenseUNet\_bs4 & 2D & 44.150000 & 4 & - & 2.770000 & NaN \\
+Train\_PeakVRAM & 2D\_DenseUNet\_bs12 & 2D & 44.150000 & 12 & - & 7.780000 & NaN \\
+Train\_PeakVRAM & 3D\_SegResNet3D\_bs2 & 3D & 4.700000 & 2 & - & 4.640000 & NaN \\
+Train\_PeakVRAM & 3D\_SwinUNETR3D\_bs1 & 3D & 15.710000 & 1 & - & 4.880000 & NaN \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,23 @@
+{
+  "ExpTag": "MS_Fed_TIES_seed2026",
+  "Method": "Fed_TIES",
+  "Seed": 2026,
+  "Best_Val_Round": 10,
+  "Pooled_Pt_Mean_Dice": 0.7486603817223149,
+  "Pooled_Pt_WT_Dice": 0.8259815791989809,
+  "Pooled_Pt_TC_Dice": 0.7102329840557802,
+  "Pooled_Pt_ET_Dice": 0.7097665819121834,
+  "Pooled_Pt_Present_TC_Dice": 0.8030352980264667,
+  "Pooled_Pt_Present_ET_Dice": 0.805426854615946,
+  "Pooled_Pt_Mean_HD95": 6.432071261622971,
+  "Pooled_Pt_Mean_ASSD": 2.1510699011520438,
+  "ucsf_pdgm_Dice": 0.8064072693684234,
+  "ucsf_pdgm_HD95": 4.149475286790117,
+  "ucsf_pdgm_ASSD": 1.1253037001244182,
+  "mu_glioma_post_Dice": 0.7096942518714839,
+  "mu_glioma_post_HD95": 8.24661993367855,
+  "mu_glioma_post_ASSD": 3.2398576732553233,
+  "rhuh_gbm_Dice": 0.6051710465197155,
+  "rhuh_gbm_HD95": 11.58952740714196,
+  "rhuh_gbm_ASSD": 3.95621608231199
+}

@@ -1,0 +1,23 @@
+{
+  "ExpTag": "Oracle_Centralized_Full4Mod_on_S1",
+  "Method": "Oracle_Centralized_Full4Mod_on_S1",
+  "Seed": 42,
+  "Best_Val_Round": 7,
+  "Pooled_Pt_Mean_Dice": 0.7369333994783254,
+  "Pooled_Pt_WT_Dice": 0.7825332524325315,
+  "Pooled_Pt_TC_Dice": 0.6910328716221025,
+  "Pooled_Pt_ET_Dice": 0.7372340743803419,
+  "Pooled_Pt_Present_TC_Dice": 0.7565941599589926,
+  "Pooled_Pt_Present_ET_Dice": 0.75416253410688,
+  "Pooled_Pt_Mean_HD95": 8.287043298446854,
+  "Pooled_Pt_Mean_ASSD": 2.9351211215735327,
+  "ucsf_pdgm_Dice": 0.8461729902037659,
+  "ucsf_pdgm_HD95": 4.426798950192015,
+  "ucsf_pdgm_ASSD": 1.1426096347419683,
+  "mu_glioma_post_Dice": 0.5696918030533796,
+  "mu_glioma_post_HD95": 15.379279789943071,
+  "mu_glioma_post_ASSD": 6.326487083476583,
+  "rhuh_gbm_Dice": 0.6408629275546962,
+  "rhuh_gbm_HD95": 9.465016182847085,
+  "rhuh_gbm_ASSD": 3.2982280186236785
+}

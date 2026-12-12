@@ -1,0 +1,23 @@
+{
+  "ExpTag": "Abl_MSCR_wo_StemGating",
+  "Method": "Fed_MSCR",
+  "Seed": 42,
+  "Best_Val_Round": 11,
+  "Pooled_Pt_Mean_Dice": 0.7655242184517242,
+  "Pooled_Pt_WT_Dice": 0.8295324217438621,
+  "Pooled_Pt_TC_Dice": 0.7232087842856452,
+  "Pooled_Pt_ET_Dice": 0.7438314493256659,
+  "Pooled_Pt_Present_TC_Dice": 0.79624847526659,
+  "Pooled_Pt_Present_ET_Dice": 0.8016192291051858,
+  "Pooled_Pt_Mean_HD95": 6.486051772906995,
+  "Pooled_Pt_Mean_ASSD": 2.1842724123528323,
+  "ucsf_pdgm_Dice": 0.8323877116085895,
+  "ucsf_pdgm_HD95": 4.2101346006549845,
+  "ucsf_pdgm_ASSD": 1.2654838263487138,
+  "mu_glioma_post_Dice": 0.715553240676347,
+  "mu_glioma_post_HD95": 8.5291224051593,
+  "mu_glioma_post_ASSD": 3.183276343888269,
+  "rhuh_gbm_Dice": 0.6084817024423121,
+  "rhuh_gbm_HD95": 11.189983733378961,
+  "rhuh_gbm_ASSD": 3.7565972382393324
+}

@@ -1,0 +1,23 @@
+{
+  "ExpTag": "MS_Fed_TIES_seed123",
+  "Method": "Fed_TIES",
+  "Seed": 123,
+  "Best_Val_Round": 9,
+  "Pooled_Pt_Mean_Dice": 0.7739562416035128,
+  "Pooled_Pt_WT_Dice": 0.8303669632146979,
+  "Pooled_Pt_TC_Dice": 0.7458254276694734,
+  "Pooled_Pt_ET_Dice": 0.745676333926367,
+  "Pooled_Pt_Present_TC_Dice": 0.8010890380783231,
+  "Pooled_Pt_Present_ET_Dice": 0.8040083535225305,
+  "Pooled_Pt_Mean_HD95": 6.569051560677706,
+  "Pooled_Pt_Mean_ASSD": 2.1639072435514572,
+  "ucsf_pdgm_Dice": 0.8507177682521253,
+  "ucsf_pdgm_HD95": 4.044874709976517,
+  "ucsf_pdgm_ASSD": 1.0714370296479379,
+  "mu_glioma_post_Dice": 0.7043877666363412,
+  "mu_glioma_post_HD95": 9.223694731889696,
+  "mu_glioma_post_ASSD": 3.594168256512655,
+  "rhuh_gbm_Dice": 0.6165414072346618,
+  "rhuh_gbm_HD95": 11.057258804784684,
+  "rhuh_gbm_ASSD": 3.5789311463874083
+}

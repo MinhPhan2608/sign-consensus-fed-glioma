@@ -1,0 +1,19 @@
+Family,Metric,Method_A,Method_B,Mean_A,Mean_B,Delta,p_raw,p_holm_planned,Sig_holm_0.05
+FamilyA_Paradigm_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Scratch_4ch_FreezeBN_FedWeightedAvg,0.7897,0.2874,0.5023,2.386484752546066e-10,1.9091878020368527e-09,True
+FamilyA_Paradigm_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Scratch_4ch_UnfreezeBN_FedWeightedAvg,0.7897,0.3547,0.435,2.386484752546066e-10,1.9091878020368527e-09,True
+FamilyA_Paradigm_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Scratch_8ch_FreezeBN_FedWeightedAvg,0.7897,0.4198,0.3699,3.768396036047294e-10,1.9091878020368527e-09,True
+FamilyA_Paradigm_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Scratch_8ch_FedBN_FedWeightedAvg,0.7897,0.4947,0.295,2.6764421333021773e-10,1.9091878020368527e-09,True
+FamilyA_Paradigm_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Foundation_ZeroShot_S1,0.7897,0.7223,0.0674,0.003338794876523144,0.010016384629569431,True
+FamilyA_Paradigm_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Local_foundation_mu_glioma_post,0.7897,0.7207,0.069,0.00037886416600823306,0.0015154566640329323,True
+FamilyA_Paradigm_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Local_foundation_ucsf_pdgm,0.7897,0.7496,0.0401,0.006484395310105155,0.01296879062021031,True
+FamilyA_Paradigm_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Local_foundation_rhuh_gbm,0.7897,0.7592,0.0305,0.014373563529261777,0.014373563529261777,True
+FamilyB_FL_Baselines_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,FedWeightedAvg,0.7897,0.769,0.0207,0.4926568242472199,1.0,False
+FamilyB_FL_Baselines_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,FedProx,0.7897,0.7575,0.0323,0.9259400829499163,1.0,False
+FamilyB_FL_Baselines_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Fed_TaskArithmetic,0.7897,0.766,0.0237,0.5983745048448743,1.0,False
+FamilyB_FL_Baselines_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Fed_TIES,0.7897,0.781,0.0087,0.39786576540629603,1.0,False
+FamilyB_FL_Baselines_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Fed_DARE,0.7897,0.758,0.0318,0.6870947797266501,1.0,False
+FamilyB_FL_Baselines_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Fed_ModConsist,0.7897,0.7811,0.0086,0.4333513582388149,1.0,False
+FamilyB_FL_Baselines_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Fed_OPCM_Tuned,0.7897,0.7646,0.0251,0.5560566018846781,1.0,False
+FamilyB_FL_Baselines_vs_FedMSCR (8 pairs),Mean_Dice,Fed_MSCR,Fed_MHCM_Proposed,0.7897,0.762,0.0277,0.30237808856403714,1.0,False
+FamilyC_Oracle_vs_FedMSCR (2 pairs),Mean_Dice,Fed_MSCR,Oracle_Centralized_S1Mask,0.7897,0.8239,-0.0342,0.0001595563063914522,0.0003191126127829044,True
+FamilyC_Oracle_vs_FedMSCR (2 pairs),Mean_Dice,Fed_MSCR,Oracle_Centralized_Full4Mod_on_S1,0.7897,0.7369,0.0528,0.041294358108018556,0.041294358108018556,True

@@ -1,0 +1,23 @@
+{
+  "Scenario": "S2_Controlled_Reversed_1_3_5",
+  "Method": "Fed_OPCM_Tuned",
+  "Best_Val_Round": 5,
+  "Best_Val_Dice": 0.8193751464679087,
+  "Pooled_Pt_Mean_Dice": 0.7445211029557443,
+  "Pooled_Pt_WT_Dice": 0.8294841508227624,
+  "Pooled_Pt_TC_Dice": 0.6975384971332257,
+  "Pooled_Pt_ET_Dice": 0.7065406609112449,
+  "Pooled_Pt_Present_TC_Dice": 0.8099549766949418,
+  "Pooled_Pt_Present_ET_Dice": 0.8010056531067271,
+  "Pooled_Pt_Mean_HD95": 6.829299876785517,
+  "Pooled_Pt_Mean_ASSD": 2.2798480743507223,
+  "ucsf_pdgm_Dice": 0.7879336313396924,
+  "ucsf_pdgm_HD95": 4.384289782745202,
+  "ucsf_pdgm_ASSD": 1.2499330139457592,
+  "mu_glioma_post_Dice": 0.7349388608151759,
+  "mu_glioma_post_HD95": 8.27644650418341,
+  "mu_glioma_post_ASSD": 3.2427330789872917,
+  "rhuh_gbm_Dice": 0.599690825529505,
+  "rhuh_gbm_HD95": 13.284687803065655,
+  "rhuh_gbm_ASSD": 4.3366201671757665
+}
