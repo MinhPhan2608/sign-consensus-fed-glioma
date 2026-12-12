@@ -1,0 +1,148 @@
+# Canonical Experiment Configuration
+# Modality-Aware Federated Adaptation of a Pretrained 2D Backbone for Brain Tumor Segmentation
+
+paths:
+  data_root: data
+  raw_dir: data/raw
+  metadata_dir: data/metadata
+  fingerprint_bank_dir: data/fingerprint_banks
+  processed_dir: data/processed
+  cases_dir: data/processed/cases_npz
+  manifest_path: data/processed/split_manifest.json
+  checkpoints_dir: checkpoints
+  pretrained_ckpt: checkpoints/stage2_ft_best.pt
+  results_dir: results
+
+metadata_files:
+  ucsf_metadata_csv: data/metadata/UCSF-PDGM-metadata_v5.csv
+  brats21_tcia_mapping_xlsx: data/metadata/BraTS2021_MappingToTCIA.xlsx
+
+pretraining_stage0a:
+  seed: 42
+  base_features: [48, 96, 192, 384]
+  bottleneck_features: 768
+  in_channels: 8
+  num_classes: 4
+  dropout: 0.20
+  slice_hw: [240, 240]
+  dedup_cosine_threshold: 0.985
+  dedup_bbox_tol: 0.08
+  dedup_q_tol: 0.06
+  ssl:
+    max_epochs: 20
+    best_checkpoint_epoch: 13
+    samples_per_epoch: 80000
+    batch_size: 24
+    lr: 4.0e-4
+    min_lr: 1.0e-6
+    warmup_epochs: 2
+    weight_decay: 1.0e-2
+    mask_ratio: 0.50
+    patch_size: 16
+  supervised:
+    epochs: 40
+    samples_per_epoch: 32000
+    batch_size: 32
+    head_lr: 4.0e-4
+    backbone_lr_mult: 0.30
+    min_lr: 1.0e-6
+    warmup_epochs: 4
+    weight_decay: 1.0e-2
+    val_every: 5
+    max_val_periodic_cases: 100
+    modality_dropout_probs:
+      full: 0.40
+      drop1: 0.35
+      drop2: 0.25
+
+audit_stage0b:
+  split_seed: 42
+  split_ratios: [0.70, 0.15, 0.15]
+  fingerprint_grid: 8
+  positive_control_thresholds:
+    cosine_min: 0.970
+    quantile_diff_max: 0.030
+  hf_repos:
+    brats24_gli: Spirit-26/BraTS-2024-Complete
+    ucsf_pdgm: MedOtter/UCSF-PDGM
+    mu_glioma_post: sbandred/mu-glioma-post-processed
+    rhuh_gbm: MedOtter/RHUH-GBM
+    upenn_gbm: MedOtter/UPENN-GBM
+  kaggle_slugs:
+    brats21: dschettler8845/brats-2021-task1
+
+federated:
+  canonical_clients: [ucsf_pdgm, mu_glioma_post, rhuh_gbm]
+  rounds: 12
+  local_epochs: 2
+  max_steps_per_epoch: 45
+  batch_size: 12
+  grad_accum_steps: 1
+  val_selection_metric: Pooled_Pt_Present_Mean_Dice
+  eval_batch_size: 24
+  train_hw: [240, 240]
+  freeze_bn_in_fl: true
+  lr_head_init: 2.5e-4
+  lr_head_min: 2.0e-5
+  lr_backbone_mult: 0.50
+  weight_decay: 1.0e-2
+  grad_clip: 2.0
+  seeds: [42, 123, 2026]
+  scenarios:
+    S0_AllJoin_R1:
+      join_rounds: {ucsf_pdgm: 1, mu_glioma_post: 1, rhuh_gbm: 1}
+      masks:
+        ucsf_pdgm: [1.0, 1.0, 1.0, 1.0]
+        mu_glioma_post: [0.0, 1.0, 1.0, 0.0]
+        rhuh_gbm: [1.0, 0.0, 1.0, 0.0]
+      controlled_local_lr: false
+    S1_Staggered_1_3_5:
+      join_rounds: {ucsf_pdgm: 1, mu_glioma_post: 3, rhuh_gbm: 5}
+      masks:
+        ucsf_pdgm: [1.0, 1.0, 1.0, 1.0]
+        mu_glioma_post: [0.0, 1.0, 1.0, 0.0]
+        rhuh_gbm: [1.0, 0.0, 1.0, 0.0]
+      controlled_local_lr: false
+    S2_Controlled_Reversed_1_3_5:
+      join_rounds: {rhuh_gbm: 1, mu_glioma_post: 3, ucsf_pdgm: 5}
+      masks:
+        ucsf_pdgm: [1.0, 1.0, 1.0, 1.0]
+        mu_glioma_post: [0.0, 1.0, 1.0, 0.0]
+        rhuh_gbm: [1.0, 0.0, 1.0, 0.0]
+      controlled_local_lr: true
+    S3_Severe_SingleModality:
+      join_rounds: {ucsf_pdgm: 1, mu_glioma_post: 3, rhuh_gbm: 5}
+      masks:
+        ucsf_pdgm: [1.0, 1.0, 1.0, 1.0]
+        mu_glioma_post: [0.0, 0.0, 1.0, 0.0]
+        rhuh_gbm: [1.0, 0.0, 0.0, 0.0]
+      controlled_local_lr: false
+  method_hyperparams:
+    FedProx: {prox_mu: 0.02}
+    Fed_TaskArithmetic: {scale: 0.75}
+    Fed_TIES: {top_k: 0.25}
+    Fed_DARE: {drop_rate: 0.25}
+    Fed_ModConsist: {cons_weight: 0.15}
+    Fed_OPCM_Tuned: {ema_beta: 0.50, enc_alpha: 0.15, dec_alpha: 0.35, denoise_q: 0.10, use_stem_gating: false}
+    Fed_MSCR: {top_k: 0.25, stem_gating: true, stem_sign_consensus: true}
+    FedAvg_ModDrop: {local_mod_drop_prob: 0.50}
+    Fed_MHCM_Proposed: {enc_top_k: 0.25, dec_top_k: 0.50, prox_mu: 0.02, mod_gamma: 0.25}
+
+postprocessing:
+  min_second_lcc_voxels: 100
+  min_et_voxels: 40
+
+benchmark_3d:
+  patch_size_dhw: [96, 128, 128]
+  rounds: 12
+  local_epochs: 2
+  patches_per_patient: 4
+  thick_slice_factors: [1, 3, 5]
+  monai_pretrained_repo: MONAI/brats_mri_segmentation
+  monai_roi_xyz: [224, 224, 144]
+  monai_ft_patch_xyz: [128, 128, 96]
+
+statistics:
+  bootstrap_resamples: 2000
+  bootstrap_seed: 42
+  alpha: 0.05
