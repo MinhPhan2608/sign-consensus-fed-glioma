@@ -135,7 +135,7 @@ def build_patient_stratified_manifest(
     case_metas: list[dict[str, Any]],
     split_seed: int = 42,
     ratios: tuple[float, float, float] = (0.70, 0.15, 0.15),
-    version_tag: str = "jbhi_clean_v4_1_rhuh_bgfix",
+    version_tag: str = "clean_v4_1_rhuh_bgfix",
 ) -> dict[str, Any]:
     """
     Split cases strictly by unique `patient_id` (70/15/15) per hospital site so all longitudinal

@@ -1,1 +1,1 @@
-"""Subpackage exports for data acquisition, zero-leakage auditing, and datasets."""
+"""Subpackage exports for data acquisition, overlap auditing, and datasets."""

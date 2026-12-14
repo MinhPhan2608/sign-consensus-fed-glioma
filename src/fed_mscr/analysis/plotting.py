@@ -1,4 +1,4 @@
-"""Publication-grade 300-DPI Matplotlib figure generators (Figs. 1-7) for IEEE JBHI."""
+"""300-DPI Matplotlib figure generators for federated brain tumor segmentation benchmarks."""
 
 from __future__ import annotations
 

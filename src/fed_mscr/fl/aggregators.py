@@ -1,14 +1,17 @@
 """
-All 9 Federated Server-Side Aggregation Methods evaluated in the manuscript:
+Federated server-side aggregation methods for heterogeneous missing-modality MRI adaptation:
   1. FedWeightedAvg
   2. FedProx (local proximal penalty + patient-weighted FedAvg)
   3. Fed_TaskArithmetic
-  4. Fed_TIES
+  4. Fed_TIES (uniform magnitude-trimmed sign-consensus merging)
   5. Fed_DARE
   6. Fed_ModConsist (local modality-consistency regularization + patient-weighted FedAvg)
-  7. Fed_OPCM_Tuned (denoised EMA-subspace layer-aware OPCM + 8-ch stem gating)
-  8. Fed_MSCR (Proposed: 8-ch Modality-Aware Stem Gating + uniform sign-consensus trimming)
-  9. Fed_MHCM_Proposed (Hierarchical Enc/Dec sign-consensus + proximal + modality weighting)
+  7. FedAvg_ModDrop (local random modality dropout + patient-weighted FedAvg)
+  8. Fed_OPCM_Tuned (denoised EMA-subspace layer-aware OPCM, unconfounded by stem gating)
+  9. Fed_MSCR (8-ch modality-aware stem-gated sign-consensus merging)
+ 10. StemGateOnly (8-ch modality-aware stem gating without body trimming)
+ 11. FedMEMA_Style (8-ch stem gating + bottleneck cosine anchor regularization)
+ 12. Fed_MHCM_Proposed (hierarchical Enc/Dec ablation variant)
 """
 
 from __future__ import annotations
@@ -36,7 +39,7 @@ def _apply_stem_gating(
     For stem.weight [out_ch, 8, 3, 3] and each MRI modality m in {0..3}, aggregate both
     image channel m and paired binary availability mask channel m+4 strictly across active
     hospitals possessing modality m (avail[m] > 0.5).
-    When `use_sign_consensus=True` (Fed-MSCR-Fixed), applies magnitude-trimmed sign-consensus
+    When `use_sign_consensus=True`, applies magnitude-trimmed sign-consensus
     over active modality-m clients rather than untrimmed averaging (important for shared T1ce).
     """
     if k != "stem.weight" or g_t.ndim != 4 or g_t.shape[1] != 8:

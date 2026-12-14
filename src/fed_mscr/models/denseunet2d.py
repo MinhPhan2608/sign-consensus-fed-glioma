@@ -103,7 +103,7 @@ class DenseUNet2DFoundation(nn.Module):
             up = F.interpolate(up, size=skip.shape[-2:], mode="bilinear", align_corners=False)
         return torch.cat([up, skip], dim=1)
 
-    def _forward_decoder(self, x: torch.Tensor) -> torch.Tensor:
+    def _forward_decoder_with_bottleneck(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         s1 = self.enc1(self.stem(x))
         s2 = self.enc2(self.pool1(s1))
         s3 = self.enc3(self.pool2(s2))
@@ -114,7 +114,15 @@ class DenseUNet2DFoundation(nn.Module):
         d3 = self.dec3(self._match_and_concat(self.up3(d4), s3))
         d2 = self.dec2(self._match_and_concat(self.up2(d3), s2))
         d1 = self.dec1(self._match_and_concat(self.up1(d2), s1))
+        return d1, b
+
+    def _forward_decoder(self, x: torch.Tensor) -> torch.Tensor:
+        d1, _ = self._forward_decoder_with_bottleneck(x)
         return d1
+
+    def forward_with_bottleneck(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        d1, b = self._forward_decoder_with_bottleneck(x)
+        return self.seg_head(d1), b
 
     def forward_ssl(self, x: torch.Tensor) -> torch.Tensor:
         return self.ssl_head(self._forward_decoder(x))

@@ -1,4 +1,4 @@
-"""Two-Layer Zero-Leakage Data Audit (Layer 1 Metadata Union + Layer 2 3D Volumetric Fingerprinting)."""
+"""Two-Layer Overlap Data Audit (Layer 1 Metadata Union + Layer 2 3D Volumetric Fingerprinting)."""
 
 from __future__ import annotations
 

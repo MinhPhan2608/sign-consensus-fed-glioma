@@ -31,17 +31,21 @@ from fed_mscr.models.models3d import (
 )
 
 
-def simulate_thick_slice_volume(img_zchw: np.ndarray, z_factor: int) -> tuple[np.ndarray, np.ndarray]:
+def simulate_thick_slice_volume(
+    img_zchw: np.ndarray,
+    z_factor: int,
+    sigma_scale: float = 0.45,
+) -> tuple[np.ndarray, np.ndarray]:
     """
     Simulate clinical thick-slice MRI acquisition (z_factor in {1, 3, 5} mm):
-      1. Anti-aliased axial Gaussian low-pass filtering along Z (sigma = 0.5 * z_factor).
+      1. Anti-aliased axial Gaussian low-pass filtering along Z (sigma = sigma_scale * z_factor, default 0.45).
       2. Subsample every z_factor-th slice (`img_sub`), plus linear Z-interpolation back to 1 mm
          (`img_interp`) for isotropic 3D sliding-window models.
     """
     if z_factor <= 1:
         return img_zchw, img_zchw
 
-    sigma_z = 0.5 * float(z_factor)
+    sigma_z = float(sigma_scale) * float(z_factor)
     img_f = img_zchw.astype(np.float32)
     blurred = ndimage.gaussian_filter1d(img_f, sigma=sigma_z, axis=0)
     idx = np.arange(0, img_zchw.shape[0], z_factor)
@@ -218,8 +222,102 @@ def evaluate_thick_slice_benchmark(
         summ = summarize_patient_level(rows)
         summ["Model"] = model_name
         summ["Slice_Thickness_mm"] = zf
+        if rows:
+            per_case_csv = out_dir / f"{model_name}_z{zf}mm_per_case.csv"
+            with open(per_case_csv, "w", newline="", encoding="utf-8") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+                w.writeheader()
+                w.writerows(rows)
         summaries.append(summ)
     return summaries
+
+
+def finetune_monai_brats_fairft(
+    cfg: dict[str, Any],
+    manifest: dict[str, Any],
+    store: LowRAMVolumeStore,
+    site_masks: dict[str, list[float]],
+    out_dir: Path,
+    device: torch.device,
+    seed: int = 42,
+) -> torch.nn.Module:
+    """
+    Fine-tune the official 4-channel pretrained MONAI BraTS 3D SegResNet under federated S0
+    with random modality dropout (default 35%, 768 steps/site, LR=3e-5).
+    """
+    import torch.nn.functional as F
+
+    seed_everything(seed)
+    b3d = cfg["benchmark_3d"]
+    ft_cfg = b3d.get("monai_fairft", {})
+    rounds = int(ft_cfg.get("rounds", 12))
+    steps_per_round = int(ft_cfg.get("steps_per_round_per_site", 64))
+    lr = float(ft_cfg.get("lr", 3.0e-5))
+    mod_drop = float(ft_cfg.get("modality_dropout_prob", 0.35))
+    px, py, pz = [int(v) for v in b3d.get("monai_ft_patch_xyz", [128, 128, 96])]
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    global_model = load_monai_pretrained_brats_segresnet3d(device=device)
+    global_sd = {k: v.detach().cpu().clone() for k, v in global_model.state_dict().items()}
+    clients = resolve_canonical_clients(manifest)
+    site_n_pts = {s: int(manifest["sites"][s]["num_patients"]["train"]) for s in clients}
+    tot_pts = sum(site_n_pts.values())
+    weights = [site_n_pts[s] / max(tot_pts, 1) for s in clients]
+    rng = np.random.default_rng(seed)
+
+    for r in range(1, rounds + 1):
+        client_sds = []
+        for s in clients:
+            m = load_monai_pretrained_brats_segresnet3d(device=device)
+            m.load_state_dict(global_sd, strict=True)
+            m.train()
+            opt = torch.optim.AdamW(m.parameters(), lr=lr, weight_decay=1e-4)
+            scaler = torch.amp.GradScaler("cuda", enabled=(device.type == "cuda"))
+            cases = manifest["sites"][s]["cases"]["train"]
+            base_mask = list(site_masks[s])
+
+            for _ in range(steps_per_round):
+                c = cases[int(rng.integers(0, len(cases)))]
+                img_zchw, seg_zhw = store.get(c)
+                mask = list(base_mask)
+                if rng.random() < mod_drop:
+                    pres = [i for i, v in enumerate(mask) if v > 0.5]
+                    if len(pres) >= 2:
+                        mask[int(rng.choice(pres))] = 0.0
+                x_cxyz = prep_monai_4ch_xyz(img_zchw, mask)  # [4, X, Y, Z]
+                seg_xyz = np.transpose(seg_zhw, (2, 1, 0))
+                # Build 3-channel BraTS targets: [TC, WT, ET]
+                y3 = np.stack([
+                    ((seg_xyz == 1) | (seg_xyz == 2)).astype(np.float32),
+                    (seg_xyz > 0).astype(np.float32),
+                    (seg_xyz == 1).astype(np.float32),
+                ], axis=0)
+                sx, sy, sz = x_cxyz.shape[1:]
+                x0 = int(rng.integers(0, max(1, sx - px + 1)))
+                y0 = int(rng.integers(0, max(1, sy - py + 1)))
+                z0 = int(rng.integers(0, max(1, sz - pz + 1)))
+                xp = torch.from_numpy(x_cxyz[:, x0 : x0 + px, y0 : y0 + py, z0 : z0 + pz][None]).to(device)
+                yp = torch.from_numpy(y3[:, x0 : x0 + px, y0 : y0 + py, z0 : z0 + pz][None]).to(device)
+                opt.zero_grad(set_to_none=True)
+                with torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
+                    logits = m(xp)
+                    probs = torch.sigmoid(logits)
+                    inter = (probs * yp).sum(dim=(2, 3, 4))
+                    denom = probs.sum(dim=(2, 3, 4)) + yp.sum(dim=(2, 3, 4))
+                    dice_l = 1.0 - ((2.0 * inter + 1e-5) / (denom + 1e-5)).mean()
+                    bce_l = F.binary_cross_entropy_with_logits(logits, yp)
+                    loss = 0.5 * dice_l + 0.5 * bce_l
+                scaler.scale(loss).backward()
+                scaler.step(opt)
+                scaler.update()
+            client_sds.append({k: v.detach().cpu().clone() for k, v in m.state_dict().items()})
+        global_sd = aggregate_fedavg(global_sd, client_sds, weights, preserve_bn_buffers=False)
+        print(f"[MONAI_3D_FairFT] Completed round {r}/{rounds}")
+
+    ckpt_path = out_dir / "MONAI_3D_FairFT_best.pt"
+    torch.save({"round": rounds, "model_state_dict": global_sd}, ckpt_path)
+    global_model.load_state_dict(global_sd, strict=True)
+    return global_model
 
 
 def benchmark_pure_gpu_hardware(device: torch.device, out_csv: Path) -> list[dict[str, Any]]:

@@ -317,7 +317,7 @@ def run_stage0b_full_audit_and_build(cfg: dict[str, Any], repo_root: Path) -> di
             cosine_thr=thr["cosine_min"],
             q_diff_thr=thr["quantile_diff_max"],
         )
-        print(f"  -> Retained {len(site_metas)} clean zero-leakage scans for {site}")
+        print(f"  -> Retained {len(site_metas)} overlap-audited scans for {site}")
         all_clean.extend(site_metas)
 
     manifest = build_patient_stratified_manifest(
