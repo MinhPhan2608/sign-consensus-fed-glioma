@@ -1,0 +1,23 @@
+{
+  "Model": "2D_ZeroShot",
+  "Regime": "S0_Missing",
+  "z_mm": 5,
+  "Source": "stage2_ft_best.pt",
+  "Pooled_Pt_Mean_Dice": 0.6918496209905121,
+  "Pooled_Pt_Present_Mean_Dice": 0.7683901969628992,
+  "Pooled_Pt_WT_Dice": 0.8014657749102575,
+  "Pooled_Pt_Present_TC_Dice": 0.7514897301929963,
+  "Pooled_Pt_Present_ET_Dice": 0.7115046219103683,
+  "Pooled_Pt_Present_Mean_HD95": 7.778738626495557,
+  "Pooled_Pt_Present_Mean_HD95_Pen": 8.850881687645627,
+  "Pooled_Pt_Present_Mean_ASSD": 2.93396154893038,
+  "Empty_ET_Spec": 0.29411764705882354,
+  "Missed_ET_Rate": 0.014084507042253521,
+  "ucsf_pdgm_Pres_Dice": 0.8491455244073493,
+  "ucsf_pdgm_Std_Dice": 0.7385147456788289,
+  "mu_glioma_post_Pres_Dice": 0.6814905707761589,
+  "mu_glioma_post_Std_Dice": 0.6814905707761589,
+  "rhuh_gbm_Pres_Dice": 0.6284945181463504,
+  "rhuh_gbm_Std_Dice": 0.536278622561237,
+  "RawNoPost_Pres": 0.7695306736354321
+}

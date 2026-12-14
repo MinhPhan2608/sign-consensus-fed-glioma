@@ -1,0 +1,23 @@
+{
+  "Model": "2D_S0_FedMSCR_BestPres",
+  "Regime": "Full4",
+  "z_mm": 5,
+  "Source": "UnifiedT3_S0_AllJoin__FedMSCR_Fixed_kr025_best_pres.pt (best_round=12, val_pres=0.84539)",
+  "Pooled_Pt_Mean_Dice": 0.7422921774253165,
+  "Pooled_Pt_Present_Mean_Dice": 0.7977664152851629,
+  "Pooled_Pt_WT_Dice": 0.8524431638376468,
+  "Pooled_Pt_Present_TC_Dice": 0.7780371358749358,
+  "Pooled_Pt_Present_ET_Dice": 0.7271765001119915,
+  "Pooled_Pt_Present_Mean_HD95": 6.112526802893896,
+  "Pooled_Pt_Present_Mean_HD95_Pen": 7.1694968939421875,
+  "Pooled_Pt_Present_Mean_ASSD": 2.0854557173849706,
+  "Empty_ET_Spec": 0.47058823529411764,
+  "Missed_ET_Rate": 0.014084507042253521,
+  "ucsf_pdgm_Pres_Dice": 0.8491826947753469,
+  "ucsf_pdgm_Std_Dice": 0.7698707804293815,
+  "mu_glioma_post_Pres_Dice": 0.7676680794287427,
+  "mu_glioma_post_Std_Dice": 0.7676680794287427,
+  "rhuh_gbm_Pres_Dice": 0.6613897469277602,
+  "rhuh_gbm_Std_Dice": 0.5912925999036482,
+  "RawNoPost_Pres": 0.7970955452382461
+}

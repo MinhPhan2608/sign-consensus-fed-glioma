@@ -1,0 +1,13 @@
+Scenario,Method,Best_Val_Pres_Round,Pres_Mean,Std_Mean,Pres_HD95,Pres_HD95_Pen,Empty_ET_Spec
+S0_AllJoin,FedWeightedAvg,12,0.8206,0.769,6.74,8.63,0.4118
+S0_AllJoin,FedTIES_kr025,12,0.8233,0.7817,6.88,10.53,0.4706
+S0_AllJoin,FedMSCR_Fixed_kr025,12,0.8246,0.7831,6.78,8.26,0.4706
+S0_AllJoin,FedOPCM_Clean,12,0.8177,0.7785,6.7,8.58,0.4706
+S2_Reversed,FedWeightedAvg,12,0.8217,0.7625,6.7,8.59,0.4118
+S2_Reversed,FedTIES_kr025,12,0.8241,0.7574,6.5,9.11,0.3529
+S2_Reversed,FedMSCR_Fixed_kr025,12,0.8217,0.7617,6.87,8.36,0.4118
+S2_Reversed,FedOPCM_Clean,12,0.8199,0.7481,7.23,9.09,0.2941
+S3_SingleMod,FedWeightedAvg,12,0.7665,0.6835,8.04,11.29,0.2353
+S3_SingleMod,FedTIES_kr025,12,0.7768,0.7058,7.59,11.85,0.2941
+S3_SingleMod,FedMSCR_Fixed_kr025,12,0.7825,0.6978,7.37,11.16,0.2353
+S3_SingleMod,FedOPCM_Clean,12,0.7553,0.699,8.55,13.84,0.3529

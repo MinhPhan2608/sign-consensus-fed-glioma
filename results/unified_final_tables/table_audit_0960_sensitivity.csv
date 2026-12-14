@@ -1,0 +1,4 @@
+Method,N_All_Pts,N_Borderline_MU_Excluded,Pres_Mean_All,Pres_Mean_Excl_0960,Delta
+FedWeightedAvg,53,1,0.812,0.817,0.0051
+Fed_TIES_kr025,53,1,0.8195,0.8251,0.0056
+Fed_MSCR_Fixed_kr025,53,1,0.8181,0.8236,0.0055
