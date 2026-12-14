@@ -125,6 +125,8 @@ federated:
     Fed_ModConsist: {cons_weight: 0.15}
     Fed_OPCM_Tuned: {ema_beta: 0.50, enc_alpha: 0.15, dec_alpha: 0.35, denoise_q: 0.10, use_stem_gating: false}
     Fed_MSCR: {top_k: 0.25, stem_gating: true, stem_sign_consensus: true}
+    StemGateOnly: {top_k: 1.0, stem_gating: true, use_sign_consensus: false}
+    FedMEMA_Style: {stem_gating: true, anchor_weight: 0.10}
     FedAvg_ModDrop: {local_mod_drop_prob: 0.50}
     Fed_MHCM_Proposed: {enc_top_k: 0.25, dec_top_k: 0.50, prox_mu: 0.02, mod_gamma: 0.25}
 
@@ -138,9 +140,15 @@ benchmark_3d:
   local_epochs: 2
   patches_per_patient: 4
   thick_slice_factors: [1, 3, 5]
+  thick_slice_sigma_scale: 0.45
   monai_pretrained_repo: MONAI/brats_mri_segmentation
   monai_roi_xyz: [224, 224, 144]
   monai_ft_patch_xyz: [128, 128, 96]
+  monai_fairft:
+    rounds: 12
+    steps_per_round_per_site: 64
+    lr: 3.0e-5
+    modality_dropout_prob: 0.35
 
 statistics:
   bootstrap_resamples: 2000

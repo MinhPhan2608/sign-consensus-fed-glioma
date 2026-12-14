@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stage 0B: End-to-End Zero-Leakage Data Acquisition, Two-Layer Audit, Preprocessing & Manifest Builder.
+Stage 0B: End-to-End Overlap-Audited Data Acquisition, Two-Layer Audit, Preprocessing & Manifest Builder.
 Downloads reference BraTS21 (1,252 unique) and BraTS24-GLI (1,809) fingerprint banks, audits UCSF-PDGM,
 MU-Glioma-Post, and RHUH-GBM against pretraining leakage, fixes negative backgrounds, and builds
 data/processed/split_manifest.json (342 patients / 590 scans, 70/15/15 patient-level splits).
@@ -28,7 +28,7 @@ def main() -> None:
     seed_everything(int(cfg["audit_stage0b"]["split_seed"]))
 
     manifest = run_stage0b_full_audit_and_build(cfg, repo_root)
-    print("\n=== Final Zero-Leakage Clinical Benchmark Manifest ===")
+    print("\n=== Final Overlap-Audited Clinical Benchmark Manifest ===")
     for site, info in manifest["sites"].items():
         print(f"  {site:16s} | Patients={info['num_patients']} | Scans={info['num_scans']}")
 

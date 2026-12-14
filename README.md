@@ -1,17 +1,22 @@
-# Fed-MSCR: Modality-Aware Federated Adaptation of a Pretrained 2D Backbone for Brain Tumor Segmentation
+# Sign-Consensus Federated Adaptation for Multi-Modal Brain Tumor Segmentation
+
+Decentralized federated adaptation of an 8-channel modality-conditioned pretrained 2D `DenseUNet` (`44.15M` parameters) for multi-hospital glioma segmentation under simulated missing MRI protocols, staggered site onboarding, and through-plane thick-slice anisotropy (`1 / 3 / 5 mm`).
+
 ---
 
-## Key Highlights
+## Overview
 
-1. **Zero-Leakage Multi-Hospital Clinical Benchmark (`342` unique patients / `590` scans)**:
-   - Two-layer audit combining metadata union exclusion (`UCSF-PDGM-metadata_v5.csv` $\cup$ `BraTS2021_MappingToTCIA.xlsx`) and orientation-invariant 3D volumetric fingerprinting against **BraTS 2021 (`1,252` unique volumes)** and **BraTS 2024-GLI (`1,809` volumes)**.
-   - Comprises three distinct clinical regimes with strict patient-level 70/15/15 splits: `UCSF-PDGM` (`199` pre-op LGG/HGG), `MU-Glioma-Post` (`103` post-operative / `271` scans), and `RHUH-GBM` (`40` longitudinal / `120` scans, with negative-background intensity correction).
-2. **Parsimonious SVD-Free Federated Aggregation (`Fed-MSCR`)**:
-   - Decouples **8-Channel Modality-Aware Stem Gating** (aggregating image channel $m$ and availability mask channel $m+4$ strictly across active hospitals acquiring modality $m$) from **Sign-Consensus Magnitude Trimming ($k_\tau = 0.30$)** on network body layers.
-   - Recovers **95.85%** of the centralized S1-masked oracle (`0.7897` vs. `0.8239` Dice; $+6.74\%$ over zero-shot, $p_{\mathrm{holm}} = 0.010$; $+29.5\%$ to $+50.2\%$ over from-scratch FL, $p_{\mathrm{holm}} < 10^{-5}$), leads across staggered regimes (`S1` and `S2`) and 3-seed stability (`42, 123, 2026`), and runs in **`4.65 ± 0.16 s/round`** on a **CPU-only** server (**5.82× faster** than CPU `Fed-OPCM` SVD).
-3. **Clinical Thick-Slice & Elastic Hardware Advantage over 3D SOTA**:
-   - Across `1 mm -> 3 mm -> 5 mm` clinical thick-slice anisotropy, adapted 2D (`Fed-TIES` / `Fed-MSCR`) achieves **`0.6818` Dice (`7.48 mm` HD95)** at 5 mm missing-modality testing versus **`0.4353` Dice (`40.49 mm` HD95)** for fine-tuned pretrained 3D MONAI BraTS SegResNet (**+24.64% Dice**, **5.4× lower HD95**).
-   - 2D inference scales elastically down to **`0.65 GB` peak VRAM** (`bs=1`) and accelerates linearly with slice thickness (`0.53–0.59 s/patient` at 5 mm).
+- **Modality-Conditioned 2D Backbone (`DenseUNet2DFoundation`)**: Concatenates four canonical MRI channels (`[FLAIR, T1, T1ce, T2]`) with four binary spatial availability mask channels (`8` input channels total). Pretrained in two stages (Stage 1 masked reconstruction + Stage 2 supervised training with random modality dropout) over a deduplicated multi-cohort pool of `4,535` unique patients (`3,577` labeled + `958` unlabeled).
+- **Overlap-Audited 3-Hospital External Benchmark (`342` patients / `590` scans)**:
+  - Two-layer overlap screening (Layer 1 metadata union + Layer 2 orientation-invariant `8×8×8` 3D intensity fingerprinting) against BraTS 2021 (`1,252` volumes) and BraTS 2024-GLI (`1,809` volumes).
+  - Strict patient-level `70 / 15 / 15` splits across three distinct clinical cohorts:
+    - `UCSF-PDGM`: `199` preoperative patients (`199` scans; `139 / 30 / 30`)
+    - `MU-Glioma-Post`: `103` postoperative patients (`271` scans; `71 / 17 / 15`)
+    - `RHUH-GBM`: `40` longitudinal patients (`120` scans across pre-op, early post-op, and recurrence; `24 / 8 / 8`, with negative-background median correction)
+- **Federated Aggregation & Ablation Suite**:
+  - Evaluates uniform magnitude-trimmed sign-consensus merging (`Fed-TIES`), modality-aware stem-gated sign-consensus merging (`Fed-MSCR`), `StemGateOnly`, `FedWeightedAvg`, `FedAvg + ModDrop`, `FedProx`, `Fed-DARE`, `Fed-TaskArithmetic`, `Fed-ModConsist`, `FedMEMA-Style`, and SVD-based `Fed-OPCM` under a unified validation selection protocol on patient-level Present-Only Mean Dice (`Pres-Mean`).
+- **2D vs. 3D Thick-Slice & Hardware Profiling**:
+  - Compares the 8-channel 2D backbone against from-scratch 8-channel 3D `SegResNet` / `SwinUNETR` and the official 4-channel pretrained MONAI BraTS 3D `SegResNet` (zero-shot, S0 fine-tuned, and modality-dropout `FairFT`) across simulated `1 / 3 / 5 mm` axial slices (`sigma_z = 0.45 * z_factor`), alongside Tesla T4 VRAM, latency, CPU server aggregation, and communication payload profiling.
 
 ---
 
@@ -20,34 +25,34 @@
 ```text
 .
 ├── configs/
-│   └── experiment_config.yaml         # Single source of truth for paths, masks (S0-S3), seeds & hyperparameters
+│   └── experiment_config.yaml         # Single source of truth for paths, masks (S0–S3), seeds & hyperparameters
 ├── data/
-│   ├── README.md                      # Dataset acquisition instructions & directory contract
-│   ├── metadata/                      # Clinical metadata for Layer 1 audit (UCSF CSV & BraTS21 TCIA XLSX)
+│   ├── README.md                      # Dataset acquisition instructions & directory layout
+│   ├── metadata/                      # Clinical metadata for Layer 1 overlap audit (UCSF CSV & BraTS21 TCIA XLSX)
 │   ├── raw/                           # (Git-ignored) Temporary raw downloads
 │   ├── fingerprint_banks/             # (Git-ignored) Cached BraTS21 & BraTS24-GLI 3D fingerprint JSONs
 │   └── processed/                     # (Git-ignored) Full-FOV .npz volumes & split_manifest.json
 ├── checkpoints/
-│   └── README.md                      # Pretrained stage2_ft_best.pt instructions (44.15M params, ~168 MB)
-├── src/fed_mscr/                      # Modular from-scratch Python package
-│   ├── config.py                      # Config loader, seeding, canonical site ordering
-│   ├── losses_metrics.py              # Dice+CE losses, tight-bbox 3D LCC postprocessing & EDT HD95/ASSD
+│   └── README.md                      # Pretrained stage2_ft_best.pt placement & specification
+├── src/fed_mscr/                      # Reusable Python package
+│   ├── config.py                      # Config loader, deterministic seeding, canonical site ordering
+│   ├── losses_metrics.py              # Dice+CE losses, 3D LCC postprocessing, Pres-Mean & EDT HD95/ASSD
 │   ├── data/
 │   │   ├── acquisition.py             # Stage 0A cohort registry & Stage 0B streaming download/audit/ingestion
 │   │   ├── audit.py                   # Layer 1 metadata union & Layer 2 orientation-invariant 3D fingerprinting
 │   │   ├── preprocessing.py           # Full-FOV 240x240 p95 normalization, RHUH bg-fix & manifest builder
-│   │   └── datasets.py                # Bounded Low-RAM LRU 2D/3D PyTorch datasets & GPU augmentations
+│   │   └── datasets.py                # Low-RAM LRU 2D/3D PyTorch datasets & GPU augmentations
 │   ├── models/
 │   │   ├── denseunet2d.py             # 8-ch DenseUNet2DFoundation (44.15M params)
-│   │   └── models3d.py                # 3D SegResNet (8-ch), 3D SwinUNETR (8-ch), Pretrained MONAI 3D BraTS
+│   │   └── models3d.py                # 3D SegResNet (8-ch), 3D SwinUNETR (8-ch), MONAI 3D BraTS wrapper
 │   ├── fl/
-│   │   ├── aggregators.py             # All 9 FL server aggregators (FedAvg .. Fed-OPCM, Fed-MSCR, Fed-MHCM)
-│   │   ├── trainer_2d.py              # 2D FL, Scratch, Local-Only, Multi-Seed, Ablation & Oracle engines
-│   │   └── trainer_3d.py              # 3D SOTA FL, thick-slice simulator (1/3/5 mm) & pure-GPU hardware bench
+│   │   ├── aggregators.py             # Server-side FL aggregators (FedAvg, TIES, MSCR, OPCM, DARE, TaskArith...)
+│   │   ├── trainer_2d.py              # Unified Pres-Mean 2D FL, Local-Only, Scratch, Multi-Split & Oracle engines
+│   │   └── trainer_3d.py              # 3D baselines, MONAI FairFT, thick-slice simulator & GPU hardware bench
 │   └── analysis/
-│       ├── stats.py                   # Patient-level aggregation, 95% Bootstrap CI, Wilcoxon + Holm-Bonferroni
-│       └── plotting.py                # Publication 300-DPI figure generators
-├── scripts/                           # Standalone end-to-end CLI entrypoints (no notebook required)
+│       ├── stats.py                   # Patient-level aggregation, 95% Bootstrap CI, two-sided Wilcoxon + Holm
+│       └── plotting.py                # 300-DPI Matplotlib visualization helpers
+├── scripts/                           # Standalone CLI entrypoints aligned 1-to-1 with notebooks/
 │   ├── 00_pretrain_stage0a.py
 │   ├── 01_prepare_and_audit_data.py
 │   ├── 02_run_stage1_extval_local3x3.py
@@ -56,12 +61,18 @@
 │   ├── 05_run_stage3_scenarios_s0_s2_s3.py
 │   ├── 06_run_stage4_2d_vs_3d_benchmark.py
 │   ├── 07_run_stage5_ablation_multiseed_stats.py
-│   └── 08_benchmark_server_aggregation.py
-├── notebooks/                         # 10 canonical executed Colab/Kaggle notebooks (English comments/markdown)
-├── results/                           # Complete experimental CSV/JSON/PNG outputs (Stages 1–5 + server latency)
-├── manuscript/                        # IEEE JBHI LaTeX source (main.tex, supplementary.tex, figures/, PDFs)
-└── docs/
-    └── DATA_PROVENANCE_AND_AUDIT.md   # Exact table-by-table & figure-by-figure provenance audit map
+│   ├── 08_benchmark_server_aggregation.py
+│   ├── 09_run_diagnostics_and_fairness.py
+│   ├── 10_run_s1_3seed_ablation_part1.py
+│   ├── 11_run_s1_3seed_ablation_part2.py
+│   ├── 12_run_multisplit_and_fedmema.py
+│   ├── 13_run_unified_s1_oracles_locals_baselines.py
+│   ├── 14_run_unified_scenarios_s0_s2_s3.py
+│   ├── 15_run_s0_thickslice_and_s3_3seeds.py
+│   ├── 16_aggregate_unified_results.py
+│   └── 17_generate_figures.py
+├── notebooks/                         # Executed Colab/Kaggle notebooks (00–15)
+└── results/                           # Experimental CSV/JSON outputs and aggregated summary tables
 ```
 
 ---
@@ -77,6 +88,7 @@ pip install -e .
 ```
 
 For automated dataset downloads in Stage 0A/0B, configure credentials via environment variables:
+
 ```bash
 export HF_TOKEN="<your_huggingface_token>"
 export KAGGLE_USERNAME="<your_kaggle_username>"
@@ -85,55 +97,57 @@ export KAGGLE_KEY="<your_kaggle_api_key>"
 
 ---
 
-## Reproducing All Experiments from Scratch (CLI)
+## Reproducing Results (CLI)
 
-### 1. Fast CPU-Only Reproduction of All Statistical Tables & Core Figures (< 1 min)
-Using the committed per-case CSV outputs in `results/`:
+### 1. Fast CPU-Only Aggregation & Visualization from Committed Results (< 1 min)
+
 ```bash
-python scripts/07_run_stage5_ablation_multiseed_stats.py --stats-only --out-dir /tmp/stage5_repro
+# Rebuild all unified summary CSVs and two-sided Wilcoxon-Holm tables in results/unified_final_tables/
+python3 scripts/16_aggregate_unified_results.py
+
+# Regenerate all benchmark plots (Fig. 0 – Fig. 6) into results/figures/
+python3 scripts/17_generate_figures.py --out-dir results/figures
 ```
 
-### 2. Full End-to-End Pipeline from Raw Public Datasets
+### 2. Data Preparation & Pretraining
+
 ```bash
-# Stage 0A: Inspect or run 8-channel DenseUNet2D pretraining (or place stage2_ft_best.pt in checkpoints/)
-python scripts/00_pretrain_stage0a.py --dry-run
+# Stage 0A: Inspect or launch 8-channel DenseUNet2D pretraining (or place stage2_ft_best.pt in checkpoints/)
+python3 scripts/00_pretrain_stage0a.py --dry-run
 
-# Stage 0B: Download BraTS21/24 banks + UCSF-PDGM, MU-Glioma-Post, RHUH-GBM, run 2-layer audit & build manifest
-python scripts/01_prepare_and_audit_data.py
-
-# Stage 1: Zero-shot external validation & 3x3 cross-hospital local-only generalization
-python scripts/02_run_stage1_extval_local3x3.py
-
-# Stage 2A: From-scratch federated baselines (4-ch vs 8-ch, FreezeBN / UnfreezeBN / FedBN)
-python scripts/03_run_stage2a_scratch.py
-
-# Stage 2B: 9-method pretrained federated adaptation benchmark on Scenario S1 (1-3-5 staggered)
-python scripts/04_run_stage2b_s1_9methods.py
-
-# Stage 3: Controlled cross-scenario benchmark (S0 All-Join, S2 Controlled Reversed, S3 Single-Modality)
-python scripts/05_run_stage3_scenarios_s0_s2_s3.py
-
-# Stage 4: Pretrained 2D vs 3D SOTA (1/3/5 mm thick-slice anisotropy, small-N RHUH, pure-GPU VRAM/latency)
-python scripts/06_run_stage4_2d_vs_3d_benchmark.py
-
-# Stage 5: Multi-seed stability (seeds 123, 2026), Fed-MSCR ablation/top-k sensitivity, centralized oracles & stats
-python scripts/07_run_stage5_ablation_multiseed_stats.py
-
-# Server Aggregation Latency Benchmark (FedWeightedAvg, Fed-TIES, Fed-MSCR, Fed-OPCM CPU/GPU)
-python scripts/08_benchmark_server_aggregation.py
+# Stage 0B: Download public cohorts, run two-layer overlap audit, preprocess to Full-FOV 240x240 & build manifest
+python3 scripts/01_prepare_and_audit_data.py
 ```
+
+### 3. Unified `Pres-Mean` Benchmark Pipeline (Aligned with Notebooks `09`–`15`)
+
+```bash
+# Diagnostics, RawNoPost zero-shot, 36-round scratch, bs=4 low-VRAM check, val k_r sweep & MONAI 3D FairFT
+python3 scripts/09_run_diagnostics_and_fairness.py
+
+# 3-seed S1 benchmark & component ablation (Parts 1 & 2 across seeds 42, 123, 2026)
+python3 scripts/10_run_s1_3seed_ablation_part1.py
+python3 scripts/11_run_s1_3seed_ablation_part2.py
+
+# Exact-count 3-split patient CV (Split100, Split2025) & 3-seed FedMEMA-Style baseline
+python3 scripts/12_run_multisplit_and_fedmema.py
+
+# Unified S1 centralized oracles (Full4, S1Mask), 3 local-only models, and remaining FL baselines
+python3 scripts/13_run_unified_s1_oracles_locals_baselines.py
+
+# Unified cross-scenario runs (S0 All-Join, S2 Controlled Reversed, S3 Single-Modality)
+python3 scripts/14_run_unified_scenarios_s0_s2_s3.py
+
+# Unified 2D S0 thick-slice inference (1/3/5 mm) & 5-method 3-seed S3 single-modality benchmark
+python3 scripts/15_run_s0_thickslice_and_s3_3seeds.py --part all
+
+# CPU/GPU server aggregation wall-clock latency benchmark
+python3 scripts/08_benchmark_server_aggregation.py
+```
+
+Legacy Stage 1–5 entrypoints (`scripts/02_run_stage1_extval_local3x3.py` through `scripts/07_run_stage5_ablation_multiseed_stats.py`) are also preserved to mirror `notebooks/02`–`07`.
 
 ---
-
-## Provenance & Manuscript Compilation
-
-- Every table (`Table I–VII`, `Table S-I–S-V`) and figure (`Fig. 1–9`) is traced to its exact source CSV, script, and notebook cell in [docs/DATA_PROVENANCE_AND_AUDIT.md](docs/DATA_PROVENANCE_AND_AUDIT.md).
-- To recompile the IEEE JBHI PDFs locally (requires TeX Live / MacTeX):
-  ```bash
-  cd manuscript
-  pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
-  pdflatex supplementary.tex && bibtex supplementary && pdflatex supplementary.tex && pdflatex supplementary.tex
-  ```
 
 ## License
 

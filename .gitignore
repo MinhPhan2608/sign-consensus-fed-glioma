@@ -28,15 +28,9 @@ data/fingerprint_banks/
 .pytest_cache/
 .mypy_cache/
 
-# LaTeX build artifacts (keep compiled main.pdf & supplementary.pdf)
-manuscript/*.aux
-manuscript/*.bbl
-manuscript/*.blg
-manuscript/*.log
-manuscript/*.out
-manuscript/*.fls
-manuscript/*.fdb_latexmk
-manuscript/*.synctex.gz
+# Local-only report drafts, provenance audits, and verification scripts
+manuscript/
+provenance/
 
 # OS files
 .DS_Store

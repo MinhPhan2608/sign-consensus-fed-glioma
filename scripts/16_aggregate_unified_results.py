@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Post-Kaggle Unified Aggregator for All 6 Notebooks (09 -> 14).
+Unified Result Aggregator for Notebooks 09–15 (Pres-Mean Validation-Selected Protocol).
 
-Unzip the 6 Kaggle output bundles into `results/` and run:
-    python3 scripts/09_aggregate_cp1_cp3_results.py
+Run:
+    python3 scripts/16_aggregate_unified_results.py
 
-Produces zero-protocol-mixing publication tables in `results/unified_final_tables/`:
+Produces unified summary CSV tables in `results/unified_final_tables/`:
   1. table2_unified_s1_complete.csv (Oracles, Locals, ZeroShot, Scratch, all FL methods)
   2. table3_unified_s0_s2_s3_summary.csv & table3_unified_s0_s2_s3_wilcoxon.csv
   3. table4_3seed_benchmark.csv & table4_3seed_paired_wilcoxon.csv

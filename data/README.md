@@ -13,5 +13,5 @@ Running `python scripts/01_prepare_and_audit_data.py` populates:
   - `brats21_fp_bank.json` (`1,252` unique BraTS 2021 T1ce 3D volumetric fingerprints)
   - `brats24_gli_fp_bank.json` (`1,809` BraTS 2024-GLI T1ce 3D volumetric fingerprints)
 - `data/processed/`:
-  - `cases_npz/*.npz` and `*_meta.json`: `590` clean Full-FOV `240x240` volumes across `342` zero-leakage patients (`199` UCSF-PDGM, `103` MU-Glioma-Post / `271` scans, `40` RHUH-GBM / `120` scans with negative-background median correction).
+  - `cases_npz/*.npz` and `*_meta.json`: `590` clean Full-FOV `240x240` volumes across `342` overlap-audited patients (`199` UCSF-PDGM, `103` MU-Glioma-Post / `271` scans, `40` RHUH-GBM / `120` scans with negative-background median correction).
   - `split_manifest.json`: Canonical patient-level 70/15/15 split (`split_seed=42`).
