@@ -1,6 +1,6 @@
 # Pretrained Backbone Checkpoint
 
-The pretrained result of the DenseUNet2D from the emperical can be found here, or you can run Stage 0A pretrained 8-channel `DenseUNet2DFoundation` and place the checkpoint here as:
+Place the Stage 0A pretrained 8-channel `DenseUNet2DFoundation` checkpoint here as:
 
 ```text
 checkpoints/stage2_ft_best.pt
