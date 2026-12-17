@@ -35,3 +35,4 @@ provenance/
 # OS files
 .DS_Store
 Thumbs.db
+!checkpoints/stage2_ft_best.pt
